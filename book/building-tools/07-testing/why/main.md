@@ -44,7 +44,7 @@ is compromised of documentation and code.
 
 Note that it is often not sufficient to test a function in a single way. For
 example, consider a function that does two different things depending on the
-parity of some input:
+values of some input:
 
 ```python
 def feedback_on_guess(guess, chosen_number):
@@ -94,6 +94,10 @@ def feedback_on_guess(chosen_number):
 Every call to this function stops and waits for somebody to type at a keyboard.
 This is a poor way to use a function, and it makes the function harder to test
 than one that takes its values as arguments.
+
+Using `input` is also is a poor way to write a user interface which a topic not
+covered in this book as it is an important and complicated task in its own
+right.
 
 Do not use `input`. Instead, pass values to functions as arguments, as in
 `feedback_on_guess(guess, chosen_number)`. The function is then straightforward
