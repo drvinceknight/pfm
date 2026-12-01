@@ -68,6 +68,59 @@ behaviours.
 In practice there might be some functionality that is not tested but this should
 be made clear and explicit and documented as to why should be written.
 
+## Why should `input` not be used in functions?
+
+Python has a built-in `input` function that pauses a program and waits for a
+user to type a value. It can be tempting to use it to get values into a
+function, for example by writing the function above as:
+
+```python
+def feedback_on_guess(chosen_number):
+    """
+    Asks the user for a guess and returns whether or not it is:
+
+    - Larger than  a chosen_number
+    - Smaller than a chosen_number
+    - Equal to a chosen number
+    """
+    guess = int(input("Enter your guess: "))
+    if guess < chosen_number:
+        return "Guess is lower than chosen number"
+    if guess > chosen_number:
+        return "Guess is larger than chosen number"
+    return "Guess is equal to chosen number"
+```
+
+Every call to this function stops and waits for somebody to type at a keyboard.
+This is a poor way to use a function, and it makes the function harder to test
+than one that takes its values as arguments.
+
+Do not use `input`. Instead, pass values to functions as arguments, as in
+`feedback_on_guess(guess, chosen_number)`. The function is then straightforward
+to test, to document and to use elsewhere.
+
+A function that takes its values as arguments is also far more useful, as it can
+be used on as many values as we like. For example, consider the following
+function:
+
+```{code-cell} ipython3
+def get_sum_of_first_integers(n):
+    """
+    Returns the sum of the integers from 1 to n.
+    """
+    return sum(range(1, n + 1))
+```
+
+We can use it to check that $\sum_{i=1}^n i = n(n + 1) / 2$ for the first
+5,000 values of $n$:
+
+```{code-cell} ipython3
+all([get_sum_of_first_integers(n) == n * (n + 1) // 2 for n in range(1, 5001)])
+```
+
+If the function used `input` this would need somebody to type in 5,000 values
+by hand.
+
 ## Why do you need doc tests?
 
 The purpose of doctests is to ensure that the code written in documentation is
